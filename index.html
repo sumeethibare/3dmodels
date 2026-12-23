@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111719" />
+    <title>4WD Tethered Drainage Robot | Nain 3D Views</title>
+  </head>
+  <body data-active-view="drainage">
+    <button
+      id="model-swap-btn"
+      class="model-swap-btn"
+      type="button"
+      aria-label="Swap 3D model to Sign Language Glove"
+      title="Click to swap between Drainage Robot and Sign Language Glove"
+    >
+      <span class="swap-icon" aria-hidden="true">⇄</span>
+      <span class="swap-text">
+        <span class="swap-kicker">SWAP MODEL</span>
+        <strong id="swap-label">Sign Glove</strong>
+      </span>
+    </button>
+
+    <section
+      id="view-drainage"
+      class="model-view view-drainage is-active"
+      aria-label="Drainage inspection robot 3D view"
+    >
+      <main class="app-shell">
+        <div id="scene" aria-label="Interactive 3D drainage inspection robot scene"></div>
+
+        <header class="topbar">
+          <a class="brand" href="#drainage" aria-label="Drainage robotics inspection lab">
+            <span class="brand-mark" aria-hidden="true">DR</span>
+            <span class="brand-copy">
+              <strong>FIELD SYSTEMS</strong>
+              <span>Drainage robotics lab</span>
+            </span>
+          </a>
+          <div class="topbar-meta">
+            <span class="live-indicator"><i></i> SIMULATION LIVE</span>
+            <span class="model-tag">DR-04 <b>·</b> 4WD TETHERED</span>
+          </div>
+        </header>
+
+        <section class="scene-title" aria-label="Scene title">
+          <p class="eyebrow">PIPELINE INSPECTION / UNIT 04</p>
+          <h1>Drainage cleaning<br />&amp; inspection robot</h1>
+          <p class="scene-subtitle">4WD skid-steer · Elevating pan-tilt camera · High-pressure jetting</p>
+        </section>
+
+        <aside class="control-panel" aria-label="Sewer operator console">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SURFACE CONTROL STATION</p>
+              <h2>Pipe operations</h2>
+            </div>
+            <span class="panel-status" title="Simulation connected"><i></i> LIVE</span>
+          </div>
+
+          <section class="telemetry-section" aria-label="Live simulation telemetry">
+            <div class="progress-heading">
+              <span>CLEANING PROGRESS</span>
+              <output id="progress-value">0%</output>
+            </div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <div class="metrics-grid">
+              <div class="metric-card"><span>DISTANCE</span><strong id="distance-value">0.0 <small>m</small></strong></div>
+              <div class="metric-card"><span>TETHER PAID</span><strong id="tether-value">8.0 <small>m</small></strong></div>
+              <div class="metric-card"><span>AUGER CURRENT</span><strong id="amps-value">2.0 <small>A</small></strong></div>
+              <div class="metric-card"><span>CUTTER SPEED</span><strong id="rpm-value">0 <small>RPM</small></strong></div>
+              <div class="metric-card gas-metric"><span>H₂S</span><strong id="h2s-value">0.2 <small>ppm</small></strong></div>
+              <div class="metric-card gas-metric"><span>CH₄</span><strong id="methane-value">0.0 <small>% LEL</small></strong></div>
+            </div>
+          </section>
+
+          <section class="control-section camera-mode-section">
+            <div class="section-title">
+              <span class="section-number">01</span>
+              <h3>Camera feed</h3>
+            </div>
+            <div class="mode-buttons" role="group" aria-label="Camera mode">
+              <button type="button" class="mode-button is-active" data-camera-mode="chase">CHASE</button>
+              <button type="button" class="mode-button" data-camera-mode="turret">TURRET</button>
+              <button type="button" class="mode-button" data-camera-mode="orbit">FREE ORBIT</button>
+            </div>
+            <div class="control-row compact-row">
+              <span class="control-label">Night vision</span>
+              <button class="toggle-button" id="night-vision-toggle" type="button" aria-pressed="false">
+                <span class="toggle-dot"></span><span class="toggle-text">OFF</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <div class="section-title">
+              <span class="section-number">02</span>
+              <h3>Drive &amp; cleaning</h3>
+            </div>
+            <div class="drive-controls" role="group" aria-label="Drive direction">
+              <button class="drive-button" id="reverse-button" type="button" aria-label="Drive backward">
+                <span aria-hidden="true">↓</span><small>REVERSE</small>
+              </button>
+              <button class="drive-button stop-button" id="stop-button" type="button" aria-label="Stop driving">
+                <span class="stop-icon" aria-hidden="true"></span><small>STOP</small>
+              </button>
+              <button class="drive-button" id="forward-button" type="button" aria-label="Drive forward">
+                <span aria-hidden="true">↑</span><small>FORWARD</small>
+              </button>
+            </div>
+            <p class="drive-hint">WASD / arrows to drive &amp; steer · Space auger · J jet</p>
+            <div class="control-row">
+              <span class="control-label">Rotary auger <small>SPACE</small></span>
+              <button class="toggle-button" id="auger-toggle" type="button" aria-pressed="false">
+                <span class="toggle-dot"></span><span class="toggle-text">OFF</span>
+              </button>
+            </div>
+            <div class="control-row">
+              <span class="control-label">High-pressure jet <small>J</small></span>
+              <button class="toggle-button" id="jet-toggle" type="button" aria-pressed="false">
+                <span class="toggle-dot"></span><span class="toggle-text">OFF</span>
+              </button>
+            </div>
+            <div class="control-row">
+              <span class="control-label">Auto-clean</span>
+              <button class="toggle-button" id="auto-toggle" type="button" aria-pressed="false">
+                <span class="toggle-dot"></span><span class="toggle-text">OFF</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="control-section mast-section">
+            <div class="section-title">
+              <span class="section-number">03</span>
+              <h3>Camera mast &amp; lights</h3>
+            </div>
+            <label class="range-control" for="mast-height">
+              <span class="range-label"><span>Elevation</span><output id="mast-output">55%</output></span>
+              <input id="mast-height" type="range" min="0" max="100" value="55" />
+              <span class="range-ends"><span>RETRACTED</span><span>RAISED</span></span>
+            </label>
+            <div class="range-pair">
+              <label class="range-control" for="camera-pan">
+                <span class="range-label"><span>Pan</span><output id="pan-output">0°</output></span>
+                <input id="camera-pan" type="range" min="-180" max="180" value="0" />
+              </label>
+              <label class="range-control" for="camera-tilt">
+                <span class="range-label"><span>Tilt</span><output id="tilt-output">0°</output></span>
+                <input id="camera-tilt" type="range" min="-35" max="35" value="0" />
+              </label>
+            </div>
+            <div class="control-row">
+              <span class="control-label">Headlight / spotlight</span>
+              <button class="toggle-button is-on" id="lights-toggle" type="button" aria-pressed="true">
+                <span class="toggle-dot"></span><span class="toggle-text">ON</span>
+              </button>
+            </div>
+          </section>
+
+          <button class="reset-button" id="reset-button" type="button"><span aria-hidden="true">↺</span> RESET SEWER</button>
+
+          <footer class="panel-footer">
+            <span><i class="telemetry-dot"></i> TELEMETRY LINK STABLE</span>
+            <span>IP68 / 4WD</span>
+          </footer>
+        </aside>
+
+        <div class="scene-hint"><span class="mouse-icon" aria-hidden="true"></span> ORBIT CAMERA <b>·</b> SCROLL TO ZOOM</div>
+        <div class="coordinate-badge"><span>ENVIRONMENT</span><strong>CONCRETE PIPE / Ø 4.2 M</strong></div>
+        <div class="mode-overlay" id="mode-overlay" aria-hidden="true"></div>
+        <div class="loading-screen" id="loading-screen"><span class="loader"></span><span>INITIALIZING FIELD SYSTEMS</span></div>
+      </main>
+    </section>
+
+    <section
+      id="view-hand"
+      class="model-view view-hand"
+      aria-label="Sign language glove 3D view"
+      hidden
+    >
+      <main class="app-shell">
+        <header class="topbar">
+          <a class="brand" href="#hand" aria-label="Signa home">
+            <span class="brand-mark" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span class="brand-name">signa<span class="brand-period">.</span></span>
+          </a>
+          <div class="topbar-center">
+            <span class="eyebrow">INTERACTIVE PROTOTYPE</span>
+            <span class="topbar-divider"></span>
+            <span class="topbar-copy">Gesture-to-speech wearable</span>
+          </div>
+          <div class="connection-pill"><span class="connection-dot"></span> SYSTEM ONLINE</div>
+        </header>
+
+        <section class="workspace" aria-label="Interactive sign glove">
+          <div class="scene-card">
+            <div class="scene-topline">
+              <div class="scene-tag"><span class="tag-spark">✳</span> 3D MODEL <span class="tag-divider">/</span> RIGHT HAND</div>
+              <div class="scene-live"><span></span> LIVE PREVIEW</div>
+            </div>
+            <div id="scene-container" class="scene-container" aria-label="Interactive 3D model of the sign language glove"></div>
+            <div class="scene-bottomline">
+              <div class="scene-caption">
+                <span class="caption-index">01</span>
+                <span>Arduino-powered sign glove</span>
+              </div>
+              <div class="orbit-hint"><span class="orbit-icon">↗</span> DRAG TO ORBIT <span class="hint-divider">·</span> DOUBLE-CLICK TO RESET</div>
+            </div>
+            <div class="scene-coordinate coordinate-top">FIG. 01 <span>—</span> PROTOTYPE</div>
+            <div class="scene-coordinate coordinate-bottom">SENSOR ARRAY <span>4× FLEX</span></div>
+          </div>
+
+          <aside class="control-panel">
+            <div class="panel-heading">
+              <span class="panel-kicker">SIGNAL TRANSLATOR <span>•</span> V.1.0</span>
+              <h1>Give your<br /><em>hands a voice.</em></h1>
+              <p class="panel-intro">Bend a finger. See the signal. Explore how the glove turns gestures into everyday phrases.</p>
+            </div>
+
+            <div class="phrase-display" aria-live="polite">
+              <div class="display-meta">
+                <span>LCD OUTPUT</span>
+                <div class="display-meta-right">
+                  <button id="voice-toggle" class="voice-toggle" type="button" aria-pressed="true" title="Toggle voice speech output">
+                    <span aria-hidden="true">🔊</span><span>VOICE ON</span>
+                  </button>
+                  <span class="display-status"><span></span> <b id="lcd-status-text">TRANSLATED</b></span>
+                </div>
+              </div>
+              <div class="display-screen">
+                <span id="lcd-label" class="screen-label">SIGN LANGUAGE</span>
+                <span id="lcd-phrase" class="screen-phrase">HELLO</span>
+                <span class="screen-cursor" aria-hidden="true"></span>
+              </div>
+              <div class="display-footer"><span>16 × 2 CHARACTER DISPLAY</span><span>WEB SPEECH + I²C</span></div>
+            </div>
+
+            <form id="text-sign-form" class="text-sign-form" autocomplete="off">
+              <label for="text-sign-input" class="panel-kicker">TYPE TO SIGN &amp; SPEAK</label>
+              <div class="text-sign-row">
+                <input
+                  id="text-sign-input"
+                  type="text"
+                  maxlength="80"
+                  placeholder="e.g. hello please help, or any word..."
+                  aria-label="Enter text for 3D hand gesture and voice output"
+                />
+                <button type="submit" class="text-sign-submit">SIGN</button>
+              </div>
+              <p id="sequence-status" class="sequence-status" aria-live="polite"></p>
+            </form>
+
+            <div class="gesture-section">
+              <div class="section-heading">
+                <div><span class="panel-kicker">TRY A GESTURE (16 SIGNS)</span><h2>Choose a phrase</h2></div>
+                <span class="keyboard-hint">KEYS 1—9</span>
+              </div>
+              <div class="gesture-grid" role="group" aria-label="Choose a hand gesture">
+                <button class="gesture-button is-active" data-gesture="hello" aria-pressed="true" type="button">
+                  <span class="gesture-dot" aria-hidden="true">👋</span>
+                  <span class="gesture-label">Hello</span><span class="gesture-number">01</span>
+                </button>
+                <button class="gesture-button" data-gesture="food" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">🍽</span>
+                  <span class="gesture-label">Food</span><span class="gesture-number">02</span>
+                </button>
+                <button class="gesture-button" data-gesture="water" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">💧</span>
+                  <span class="gesture-label">Drink water</span><span class="gesture-number">03</span>
+                </button>
+                <button class="gesture-button" data-gesture="washroom" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">🚻</span>
+                  <span class="gesture-label">Washroom</span><span class="gesture-number">04</span>
+                </button>
+                <button class="gesture-button" data-gesture="thankyou" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">🙏</span>
+                  <span class="gesture-label">Thank you</span><span class="gesture-number">05</span>
+                </button>
+                <button class="gesture-button" data-gesture="please" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">🤲</span>
+                  <span class="gesture-label">Please</span><span class="gesture-number">06</span>
+                </button>
+                <button class="gesture-button" data-gesture="yes" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">✅</span>
+                  <span class="gesture-label">Yes</span><span class="gesture-number">07</span>
+                </button>
+                <button class="gesture-button" data-gesture="no" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">✖</span>
+                  <span class="gesture-label">No</span><span class="gesture-number">08</span>
+                </button>
+                <button class="gesture-button" data-gesture="help" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">🆘</span>
+                  <span class="gesture-label">Help</span><span class="gesture-number">09</span>
+                </button>
+                <button class="gesture-button" data-gesture="good" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">👍</span>
+                  <span class="gesture-label">Good</span><span class="gesture-number">10</span>
+                </button>
+                <button class="gesture-button" data-gesture="peace" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">✌</span>
+                  <span class="gesture-label">Peace</span><span class="gesture-number">11</span>
+                </button>
+                <button class="gesture-button" data-gesture="love" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">🤟</span>
+                  <span class="gesture-label">Love</span><span class="gesture-number">12</span>
+                </button>
+                <button class="gesture-button" data-gesture="ok" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">👌</span>
+                  <span class="gesture-label">OK</span><span class="gesture-number">13</span>
+                </button>
+                <button class="gesture-button" data-gesture="stop" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">✋</span>
+                  <span class="gesture-label">Stop</span><span class="gesture-number">14</span>
+                </button>
+                <button class="gesture-button" data-gesture="sorry" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">✊</span>
+                  <span class="gesture-label">Sorry</span><span class="gesture-number">15</span>
+                </button>
+                <button class="gesture-button" data-gesture="call" aria-pressed="false" type="button">
+                  <span class="gesture-dot" aria-hidden="true">🤙</span>
+                  <span class="gesture-label">Call me</span><span class="gesture-number">16</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hardware-card">
+              <div class="hardware-heading"><span class="panel-kicker">BUILT WITH</span><span class="hardware-count">04 COMPONENTS</span></div>
+              <div class="hardware-list">
+                <div class="hardware-item"><span class="hardware-icon sensor-icon">⌁</span><span>Flex sensors</span><span class="hardware-detail">× 4</span></div>
+                <div class="hardware-item"><span class="hardware-icon board-icon">▦</span><span>Arduino Nano</span><span class="hardware-detail">ATmega328</span></div>
+                <div class="hardware-item"><span class="hardware-icon lcd-icon">▤</span><span>LCD + I²C</span><span class="hardware-detail">16 × 2</span></div>
+                <div class="hardware-item"><span class="hardware-icon power-icon">ϟ</span><span>9V power</span><span class="hardware-detail">Battery</span></div>
+              </div>
+            </div>
+
+            <div class="panel-footnote"><span class="footnote-line"></span><span>Small movements. Bigger conversations.</span><span class="footnote-spark">✳</span></div>
+          </aside>
+        </section>
+      </main>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

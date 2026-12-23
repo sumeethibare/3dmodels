@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-width: 320px;
+  transition: background-color 0.25s ease;
+}
+
+body[data-active-view='drainage'] {
+  height: 100%;
+  overflow: hidden;
+  background: #111719;
+}
+
+body[data-active-view='hand'] {
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 38% 36%, rgba(255, 255, 255, 0.62), transparent 49%),
+    #f2f0e9;
+}
+
+.model-view[hidden] {
+  display: none !important;
+}
+
+.model-swap-btn {
+  position: fixed;
+  top: 17px;
+  left: 18px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 130, 49, 0.55);
+  background: rgba(15, 22, 24, 0.88);
+  color: #eef0ea;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  transition: transform 0.18s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+}
+
+.model-swap-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(241, 162, 92, 0.9);
+  background: rgba(23, 33, 36, 0.95);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+}
+
+.model-swap-btn:active {
+  transform: translateY(0);
+}
+
+.model-swap-btn:focus-visible {
+  outline: 2px solid #e78231;
+  outline-offset: 2px;
+}
+
+.swap-icon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(231, 130, 49, 0.18);
+  color: #f3a159;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.28s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.model-swap-btn:hover .swap-icon {
+  transform: rotate(180deg);
+}
+
+.swap-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.05;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.swap-kicker {
+  color: #9ba8a3;
+  font: 500 8px/1 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+.swap-text strong {
+  margin-top: 2px;
+  font: 600 12px/1 'DM Sans', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Light theme adaptation when Sign Glove view is active */
+body[data-active-view='hand'] .model-swap-btn {
+  top: 20px;
+  left: 20px;
+  border-color: rgba(96, 136, 114, 0.42);
+  background: rgba(252, 250, 245, 0.92);
+  color: #242a28;
+  box-shadow: 0 10px 26px rgba(67, 63, 48, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+}
+
+body[data-active-view='hand'] .model-swap-btn:hover {
+  border-color: rgba(230, 129, 79, 0.65);
+  background: #ffffff;
+  box-shadow: 0 14px 30px rgba(67, 63, 48, 0.16);
+}
+
+body[data-active-view='hand'] .swap-icon {
+  background: rgba(230, 129, 79, 0.15);
+  color: #d97340;
+}
+
+body[data-active-view='hand'] .swap-kicker {
+  color: #7d837b;
+}
+
+@media (max-width: 760px) {
+  .model-swap-btn,
+  body[data-active-view='hand'] .model-swap-btn {
+    top: 12px;
+    left: 12px;
+    height: 38px;
+    padding: 0 12px 0 9px;
+    gap: 8px;
+  }
+
+  .swap-icon {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+
+  .swap-kicker {
+    font-size: 7px;
+  }
+
+  .swap-text strong {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .swap-kicker {
+    display: none;
+  }
+
+  .swap-text strong {
+    margin-top: 0;
+  }
+}
